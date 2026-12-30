@@ -1,6 +1,7 @@
 import Toybox.Application.Storage;
 import Toybox.Lang;
 import Toybox.Test;
+import Toybox.System;
 
 (:test)
 function correctionAndRestart(logger as Test.Logger) as Boolean {
@@ -35,22 +36,27 @@ function midnightAndTravel(logger as Test.Logger) as Boolean {
 
 (:test)
 function tapAndReopen(logger as Test.Logger) as Boolean {
+    var center = System.getDeviceSettings().screenWidth / 2;
+    var plus = center == 195 ? 222 : 266;
+    var undo = center == 195 ? 340 : 390;
     var key = "test.taps";
     Storage.deleteValue(key);
     var screen = new CompteurView(key);
-    Test.assertEqual(false, screen.tap(227, 134));
-    Test.assertEqual(false, screen.tap(325, 273));
+    Test.assertEqual(false, screen.tap(center, 100));
+    Test.assertEqual(false, screen.tap(center + 98, plus));
+    Test.assertEqual(false, screen.tap(center, plus + 84));
     Test.assertEqual(0, screen.currentTotal());
-    Test.assertEqual(true, screen.tap(310, 308));
-    Test.assertEqual(true, screen.tap(227, 273));
+    Test.assertEqual(true, screen.tap(center + 83, plus + 40));
+    Test.assertEqual(true, screen.tap(center, plus));
+    Test.assertEqual(false, screen.tap(center, undo - 30));
     Test.assertEqual(2, screen.currentTotal());
-    Test.assertEqual(true, screen.tap(227, 386));
+    Test.assertEqual(true, screen.tap(center, undo));
     screen.onHide();
 
     var reopened = new CompteurView(key);
     Test.assertEqual(1, reopened.currentTotal());
-    reopened.tap(227, 386);
-    reopened.tap(227, 386);
+    reopened.tap(center, undo);
+    reopened.tap(center, undo);
     Test.assertEqual(0, reopened.currentTotal());
     Storage.deleteValue(key);
     return true;

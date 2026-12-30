@@ -1,3 +1,9 @@
 project.manifest = manifest.xml
 base.sourcePath = source;tests
 base.resourcePath = resources
+
+# Le SVG de base mesure 70 px. Les autres lanceurs utilisent la même source.
+venu441mm.resourcePath = $(venu441mm.resourcePath);icons/54
+vivoactive6.resourcePath = $(vivoactive6.resourcePath);icons/54
+vivoactive5.resourcePath = $(vivoactive5.resourcePath);icons/56
+venu445mm.resourcePath = $(venu445mm.resourcePath);icons/65

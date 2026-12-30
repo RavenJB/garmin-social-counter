@@ -8,9 +8,11 @@ import Toybox.WatchUi;
 
 class CompteurView extends WatchUi.View {
     private var _storageKey as String;
-    const CENTER_X = 227;
-    const PLUS_Y = 266;
-    const UNDO_Y = 390;
+    private var _centerX as Number;
+    private var _dateY as Number;
+    private var _totalY as Number;
+    private var _plusY as Number;
+    private var _undoY as Number;
     const BACKGROUND = 0x160D0B;
     const CREAM = 0xFFF0D5;
     const CARAMEL = 0xFFBB73;
@@ -28,6 +30,14 @@ class CompteurView extends WatchUi.View {
 
     function initialize(storageKey as String) {
         View.initialize();
+        // Cadrans ronds de 390 et 454 px. Les gestes suivent les centres dessinés.
+        var diameter = System.getDeviceSettings().screenWidth;
+        _centerX = diameter / 2;
+        var compact = diameter == 390;
+        _dateY = compact ? 35 : 45;
+        _totalY = compact ? 90 : 119;
+        _plusY = compact ? 222 : 266;
+        _undoY = compact ? 340 : 390;
         _undoLabel = WatchUi.loadResource(Rez.Strings.Undo) as String;
         _storageKey = storageKey;
         _counter = new DailyCounter(Storage.getValue(_storageKey));
@@ -51,15 +61,15 @@ class CompteurView extends WatchUi.View {
     }
 
     function tap(x as Number, y as Number) as Boolean {
-        var dx = x - CENTER_X;
-        var dy = y - PLUS_Y;
+        var dx = x - _centerX;
+        var dy = y - _plusY;
         // La base est plus large que le sommet de la mascotte.
         if (dy >= -82 && dy <= 82 && dx >= -64 && dx <= 64 ||
             dy >= -44 && dy <= 82 && dx >= -90 && dx <= 90) {
             change(1);
             return true;
         }
-        if (dx >= -100 && dx <= 100 && y >= UNDO_Y - 34 && y <= UNDO_Y + 34) {
+        if (dx >= -100 && dx <= 100 && y >= _undoY - 28 && y <= _undoY + 28) {
             change(-1);
             return true;
         }
@@ -134,14 +144,14 @@ class CompteurView extends WatchUi.View {
             dc.setColor(0xFF9480, BACKGROUND);
             label = WatchUi.loadResource(Rez.Strings.SaveError) as String;
         }
-        dc.drawText(CENTER_X, 45, Graphics.FONT_XTINY, label, CENTER);
+        dc.drawText(_centerX, _dateY, Graphics.FONT_XTINY, label, CENTER);
 
         dc.setColor(CREAM, BACKGROUND);
         var font = Graphics.FONT_NUMBER_MEDIUM;
         if (total >= 10000) {
             font = Graphics.FONT_NUMBER_MILD;
         }
-        dc.drawText(CENTER_X, 119, font, total.toString(), CENTER);
+        dc.drawText(_centerX, _totalY, font, total.toString(), CENTER);
 
         drawButton(dc);
         if (_frame > 0) {
@@ -149,14 +159,14 @@ class CompteurView extends WatchUi.View {
         }
 
         dc.setColor(total > 0 ? 0x5C301F : 0x321D16, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(CENTER_X - 101, UNDO_Y - 28, 202, 56, 28);
+        dc.fillRoundedRectangle(_centerX - 101, _undoY - 28, 202, 56, 28);
         dc.setColor(total > 0 ? CREAM : 0xB28F7C, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(CENTER_X, UNDO_Y, Graphics.FONT_TINY, _undoLabel, CENTER);
+        dc.drawText(_centerX, _undoY, Graphics.FONT_TINY, _undoLabel, CENTER);
     }
 
     private function drawButton(dc as Graphics.Dc) as Void {
-        var x = CENTER_X;
-        var y = PLUS_Y;
+        var x = _centerX;
+        var y = _plusY;
         if (_frame > 0) {
             // Le dessin rebondit, la zone de saisie reste fixe.
             y += [0, 5, 2, -8, -6, -3, 1, 0][_frame];
@@ -210,8 +220,8 @@ class CompteurView extends WatchUi.View {
     }
 
     private function drawPuff(dc as Graphics.Dc) as Void {
-        var x = CENTER_X + 95 + _frame * 10;
-        var y = PLUS_Y + 22 - _frame * 10;
+        var x = _centerX + 95 + _frame * 10;
+        var y = _plusY + 22 - _frame * 10;
         dc.setColor(_frame < 6 ? CARAMEL : COCOA, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x - 11, y + 8, 5);
         dc.fillCircle(x + 3, y, 10);
