@@ -1,10 +1,36 @@
-# Spécification du MVP
+# Spécification de Compteur
 
-## Périmètre
+## Version 1.0 — Compteur individuel
 
-La première version vise une application de montre Connect IQ en Monkey C sur Garmin Venu 3. Elle doit permettre de compter en quelques gestes, de survivre à une coupure réseau et de partager uniquement le total du jour avec des amis choisis. Le service gère ses propres relations d’amitié. Aucun accès au graphe social Garmin n’est présumé.
+**Compteur** est une application de montre Connect IQ en Monkey C destinée à la Garmin Venu 3. L’écran est en français, avec un fond expresso, des chiffres crème et une mascotte marron. Tout le parcours fonctionne sur la montre hors ligne. Le manifeste ne demande aucune permission réseau. Le compteur ne collecte ni position, ni contact, ni donnée de santé Garmin.
 
-## Parcours sur la montre
+### Écran et gestes
+
+- Afficher la date locale en haut, le total au centre, un grand bouton **+** tactile et une commande **Annuler** séparée en bas. Le visage et le **+** de la mascotte forment une seule cible tactile. Le bouton physique de retour garde sa fonction habituelle.
+- Ajouter exactement une unité par appui sur **+**. Après écriture réussie, faire vibrer brièvement la montre et faire rebondir la mascotte avec un clin d’œil et un petit nuage caramel pendant environ une demi-seconde. L’animation laisse les commandes accessibles. Un nouvel appui la relance.
+- Jouer un « pouêt » descendant de 185 ms à l’ajout réussi si les tonalités sont activées et que le mode **Ne pas déranger** est inactif. **Annuler** reste silencieux.
+- Retirer une unité par appui sur **Annuler**. Autoriser les corrections successives jusqu’à zéro. À zéro, estomper la commande et ignorer tout appui sur celle-ci.
+- Conserver le total affiché en cas de stockage plein et indiquer l’échec. Réserver la vibration de confirmation aux ajouts enregistrés.
+
+### Persistance et heure locale
+
+Conserver dans [Application.Storage](https://developer.garmin.com/connect-iq/api-docs/Toybox/Application/Storage.html) les deux dernières dates de saisie et leur total. Le prototype écrit les quatre nombres sous une seule clé, `counter.v1`. Cette limite permet de retrouver la journée précédente après un retour de fuseau. Elle reste à valider sur montre. Les heures de chaque événement ne sont pas conservées.
+
+Lire le calendrier local lors de l’affichage et avant chaque commande. Un jour inconnu commence à zéro. Un changement de mois ou d’année ne demande aucune intervention. Si l’utilisateur revient à une date encore mémorisée, réafficher le total correspondant.
+
+### Critères de réussite
+
+- Hors ligne, deux ajouts et une annulation donnent **1**, y compris après fermeture et réouverture.
+- Les appuis rapides sont pris en compte pendant le nuage. Un appui hors cible laisse le total intact.
+- À zéro, **Annuler** est inactif. Aucune correction ne vise la veille.
+- À minuit, la date et le compteur changent même si l’application est ouverte. Une première saisie après minuit donne **1**.
+- Sur la Venu 3 physique, le retour après un ajout est perceptible et discret. L’application reste utilisable après redémarrage de la montre.
+
+## Partage entre amis
+
+Cette mise à jour est prévue après la v1.0. Le partage reste facultatif et désactivé par défaut. Supabase est exclu. La solution d’hébergement sera décidée après la version individuelle. Le service gérera ses propres liens d’amitié. Aucun accès au graphe social Garmin n’est présumé.
+
+### Parcours envisagés pour la version sociale
 
 | Écran | Comportement attendu |
 | --- | --- |
@@ -14,7 +40,7 @@ La première version vise une application de montre Connect IQ en Monkey C sur G
 | Invitations | Générer ou saisir un code, examiner le pseudonyme de l’autre personne, accepter, refuser ou retirer une demande. |
 | Partage | Retirer un ami, suspendre le partage, dissocier la montre ou demander la suppression du compte. Prévoir un parcours sur téléphone pour les actions complexes. |
 
-**Annuler** cible le dernier ajout encore actif du jour sur la montre, même après synchronisation. À zéro, la commande est désactivée. Le MVP prévoit une montre active par compte. Le classement, les notifications et l’historique partagé sont hors MVP.
+**Annuler** cible le dernier ajout encore actif du jour sur la montre, même après synchronisation. À zéro, la commande est désactivée. La version sociale prévoit une montre active par compte. Le classement, les notifications et l’historique partagé sont hors du premier essai social.
 
 ## Architecture envisagée
 
@@ -26,7 +52,7 @@ La première version vise une application de montre Connect IQ en Monkey C sur G
 
 Avec une seule montre active par compte, on peut conserver les opérations sur la montre et envoyer uniquement le total du jour, sa date et un numéro de révision croissant. Le serveur identifie l’appareil associé, accepte une révision plus récente, acquitte un renvoi identique et ignore une version dépassée. Après une annulation, une révision plus récente peut donc diminuer le total. Lors d’un remplacement de montre, révoquer l’ancienne association et récupérer le dernier état avant de reprendre les envois.
 
-L’autre possibilité, détaillée ci-dessous, consiste à envoyer chaque opération. Choisir un seul protocole à l’étape 4 du [plan](NEXT_STEPS.md). Adapter alors les données conservées et les tests au protocole choisi.
+L’autre possibilité, détaillée ci-dessous, consiste à envoyer chaque opération. Choisir un seul protocole à l’étape A du [plan](NEXT_STEPS.md). Adapter alors les données conservées et les tests au protocole choisi.
 
 ## Persistance et reprise hors ligne
 
@@ -62,7 +88,7 @@ Le partage est désactivé par défaut. Envisager une connexion sur téléphone 
 1. Une personne génère un code aléatoire à usage unique, valable par exemple 15 minutes. Le service conserve son empreinte, limite les essais et permet sa révocation.
 2. La seconde saisit le code et confirme la demande après avoir vu le pseudonyme. Le serveur consomme le code de façon atomique et crée une demande en attente. Refuser les auto-invitations et les doublons.
 3. L’émetteur confirme l’identité affichée. Les lectures réciproques deviennent possibles uniquement après cette confirmation. Un refus ou une expiration clôt la demande.
-4. Chaque membre peut rompre la relation. Dès la révocation côté serveur, refuser toute nouvelle lecture dans les deux sens. Effacer les résultats périmés au prochain contact. Pour le MVP, garder les totaux des amis uniquement en mémoire pendant la consultation.
+4. Chaque membre peut rompre la relation. Dès la révocation côté serveur, refuser toute nouvelle lecture dans les deux sens. Effacer les résultats périmés au prochain contact. Pour la première version sociale, garder les totaux des amis uniquement en mémoire pendant la consultation.
 
 ### Données et contrôles côté serveur
 
@@ -81,7 +107,7 @@ Limiter la collecte au fonctionnement du compteur et du partage. Exclure les con
 
 Proposition à valider avant le premier essai connecté : accepter jusqu’à sept jours de retard, conserver les identifiants de déduplication pendant toute la fenêtre de reprise et refuser les lots plus anciens avec un message sur la montre. Conserver alors le total local, sans réattribuer les saisies au jour courant. Purger les événements et les totaux expirés. Prévoir la suppression des données locales, des sessions, des relations et des données serveur lors de la suppression du compte.
 
-## Critères de réussite
+## Critères de réussite du partage
 
 - Hors ligne, deux ajouts et une annulation donnent **1**, y compris après fermeture et réouverture.
 - Une réponse réseau perdue suivie d’un renvoi produit **1** côté serveur. Deux annulations du même ajout ne rendent jamais le total négatif.

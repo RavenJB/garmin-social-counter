@@ -1,21 +1,40 @@
-# Garmin Social Counter
+# Compteur
 
-Une application de montre pour compter manuellement ses flatulences au fil de la journée et, si on le souhaite, comparer son total avec celui de ses amis.
+Application Connect IQ en français pour compter manuellement ses flatulences sur **Garmin Venu 3**. La première version fonctionne hors ligne, sans compte ni téléphone. Le partage entre amis est prévu dans une mise à jour.
 
-**État du projet** — Cadrage de la première version pour **Garmin Venu 3**. Le [plan de livraison](NEXT_STEPS.md) couvre le premier prototype hors ligne, les essais entre amis et la soumission au Connect IQ Store.
+## Sur la montre
 
-## Utilisation envisagée
+- Toucher la mascotte chocolat sur le **+** ou sur son visage pour ajouter une unité. Elle rebondit, fait un clin d’œil et laisse échapper un petit nuage caramel. Une courte vibration et un « pouêt » de 185 ms confirment l’ajout. Le son reste coupé si les tonalités de la montre sont désactivées ou si le mode **Ne pas déranger** est actif.
+- Toucher **Annuler** pour retirer une unité. La commande s’estompe à zéro.
+- Retrouver le total après fermeture. À minuit local, le compteur du nouveau jour démarre à zéro.
 
-1. Toucher **+** pour ajouter une unité. **Annuler** corrige la dernière saisie du jour.
-2. Consulter le total du jour, même sans téléphone. Le compteur repart à zéro à minuit, heure locale.
-3. Pour partager son total, associer sa montre à un compte et transmettre un code d’invitation à un ami.
-4. Après acceptation des deux côtés, chacun voit le total du jour de l’autre et l’heure de la dernière synchronisation. Chacun peut arrêter le partage à tout moment.
+## Essais du prototype
 
-Le mode individuel fonctionne sans compte. Le classement entre amis est une option pour plus tard.
+Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur le simulateur Venu 3. Les quatre tests Monkey C couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Sur la montre physique, vérifier le son du **+** en mode normal et silencieux, le ressenti de la vibration, la fluidité du nuage et la persistance après redémarrage.
 
-## Reprendre avec Codex
+## Lancer le prototype sous Windows
 
-Lire la [spécification du MVP](SPEC.md), puis valider les choix de l’étape 0 du [plan](NEXT_STEPS.md). Le premier prototype doit fonctionner hors ligne sur Venu 3. Le partage sera testé avec un service simulé avant le choix de l’hébergement et de l’authentification. Supabase est exclu.
+1. Installer [les outils Garmin](https://developer.garmin.com/connect-iq/sdk/), sélectionner le SDK actif et télécharger le profil **Venu 3** dans SDK Manager. Installer l’extension **Monkey C** de Garmin dans VS Code.
+2. Ouvrir ce dossier dans VS Code. Exécuter **Monkey C: Verify Installation** depuis la palette de commandes. Configurer une clé développeur privée hors du dépôt avec **Monkey C: Generate a Developer Key** si nécessaire. Conserver la clé pour les futures mises à jour.
+3. Ouvrir `source/CompteurApp.mc`, lancer avec **Ctrl + F5** et sélectionner **venu3**. Pour les tests automatisés, lancer **Monkey C: Run Tests** dans la palette sur le même produit.
+4. Essayer **+**, **+**, **Annuler**, fermer et rouvrir. On doit retrouver **1**. Tester aussi la vibration sur la montre physique.
+
+### Compilation en ligne de commande
+
+Dans PowerShell à la racine du projet, adapter le chemin de la clé privée. Les commandes suivantes produisent un programme de test local.
+
+```powershell
+$sdk = (Get-Content -Raw "$env:APPDATA\Garmin\ConnectIQ\current-sdk.cfg").Trim()
+$keyPath = "$env:USERPROFILE\GarminKeys\developer_key.der"
+New-Item -ItemType Directory -Force -Path bin | Out-Null
+& "$sdk\bin\monkeyc.bat" -f monkey.jungle -d venu3 -y $keyPath -o bin/Compteur.prg -w
+```
+
+Pour une installation manuelle, après compilation réussie, copier `bin/Compteur.prg` dans `GARMIN/APPS` sur la montre connectée par USB, puis déconnecter la montre et ouvrir **Compteur**. Garder les fichiers de signature sur le PC.
+
+## Suivi du projet
+
+Le [plan de livraison](NEXT_STEPS.md) détaille les essais à effectuer et la soumission au Store. La [spécification](SPEC.md) sépare le compteur individuel de la future version sociale. Supabase est exclu.
 
 ## Références Garmin
 
