@@ -20,7 +20,13 @@ La première version vise une application de montre Connect IQ en Monkey C sur G
 
 - **Montre** — Séparer les vues et les gestes, la logique du compteur, la persistance et la synchronisation. Utiliser [Application.Storage](https://developer.garmin.com/connect-iq/api-docs/Toybox/Application/Storage.html) pour l’état persistant. Vérifier les limites sur la cible avant de dimensionner la file.
 - **Téléphone** — Prévoir des requêtes HTTPS asynchrones via [Communications.makeWebRequest](https://developer.garmin.com/connect-iq/api-docs/Toybox/Communications.html) et le téléphone associé avec Garmin Connect. Valider les permissions, les retours d’erreur et le parcours de connexion sur matériel. Déclencher la synchronisation au premier plan, à l’ouverture, après saisie regroupée ou sur demande.
-- **Service** — Évaluer Supabase Auth, PostgreSQL et une fonction HTTPS pour contrôler les droits et traiter les lots dans une transaction. Comparer les coûts, quotas et possibilités de suppression avant de choisir. Prévoir un faux service local pour les premiers essais.
+- **Service** — Utiliser un service simulé pour les premiers essais. Supabase est exclu. Pour les échanges entre deux montres, envisager une API HTTPS avec un stockage privé des comptes, des relations et des totaux. Valider le budget, l’hébergement et le besoin de persistance distante avant de choisir une solution.
+
+### Choix à valider avant le premier essai réseau
+
+Avec une seule montre active par compte, on peut conserver les opérations sur la montre et envoyer uniquement le total du jour, sa date et un numéro de révision croissant. Le serveur identifie l’appareil associé, accepte une révision plus récente, acquitte un renvoi identique et ignore une version dépassée. Après une annulation, une révision plus récente peut donc diminuer le total. Lors d’un remplacement de montre, révoquer l’ancienne association et récupérer le dernier état avant de reprendre les envois.
+
+L’autre possibilité, détaillée ci-dessous, consiste à envoyer chaque opération. Choisir un seul protocole à l’étape 4 du [plan](NEXT_STEPS.md). Adapter alors les données conservées et les tests au protocole choisi.
 
 ## Persistance et reprise hors ligne
 
@@ -67,7 +73,7 @@ Le partage est désactivé par défaut. Envisager une connexion sur téléphone 
 | Totaux | Une ligne par propriétaire et date locale. Exposer aux amis autorisés uniquement le pseudonyme, le total courant, la date et l’heure de mise à jour. Le serveur choisit la date consultable. |
 | Invitations et amitiés | Conserver les deux participants, le statut et les échéances. Une paire unique quel que soit l’ordre des participants. Vérifier les droits à chaque transition. |
 
-Si Supabase est retenu, activer la [sécurité au niveau des lignes (RLS)](https://supabase.com/docs/guides/database/postgres/row-level-security) sur les tables exposées, restreindre les privilèges et tester le refus par défaut. Vérifier l’amitié active à chaque lecture, y compris dans les fonctions disposant de droits élevés. Interdire aux amis l’accès aux événements, aux heures de saisie et à la liste des autres amis.
+Refuser les accès par défaut. Vérifier l’amitié active à chaque lecture côté serveur. Interdire aux amis l’accès aux événements, aux heures de saisie et à la liste des autres amis.
 
 ## Confidentialité et durée de conservation
 

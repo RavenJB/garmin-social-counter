@@ -2,7 +2,7 @@
 
 Une application de montre pour compter manuellement ses flatulences au fil de la journée et, si on le souhaite, comparer son total avec celui de ses amis.
 
-**État du projet** — Idée et spécifications. Le développement commencera lors d’une prochaine session avec Codex. La première montre visée est la **Garmin Venu 3**. À terme, les utilisateurs pourront installer l’application sur les modèles Connect IQ dont la compatibilité aura été vérifiée.
+**État du projet** — Cadrage de la première version pour **Garmin Venu 3**. Le [plan de livraison](NEXT_STEPS.md) couvre le premier prototype hors ligne, les essais entre amis et la soumission au Connect IQ Store.
 
 ## Utilisation envisagée
 
@@ -15,7 +15,7 @@ Le mode individuel fonctionne sans compte. Le classement entre amis est une opti
 
 ## Reprendre avec Codex
 
-Lire la [spécification du MVP](SPEC.md), puis suivre le [plan d’implémentation](NEXT_STEPS.md). Commencer par tester le compteur hors ligne sur Venu 3. Les choix de backend et d’authentification restent ouverts.
+Lire la [spécification du MVP](SPEC.md), puis valider les choix de l’étape 0 du [plan](NEXT_STEPS.md). Le premier prototype doit fonctionner hors ligne sur Venu 3. Le partage sera testé avec un service simulé avant le choix de l’hébergement et de l’authentification. Supabase est exclu.
 
 ## Références Garmin
 
