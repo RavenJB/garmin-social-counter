@@ -20,7 +20,7 @@ Le manifeste cible les Venu 3 et 3S, les Venu 4 de 41 et 45 mm et les vívoactiv
 
 La Venu 3 peut ignorer les [sons personnalisés malgré la compatibilité annoncée](https://forums.garmin.com/developer/connect-iq/i/bug-reports/attention-playtone-not-fully-suported-on-venu-3). Le bouton **+** utilise donc la tonalité Garmin `TONE_LOUD_BEEP`. Sur une Venu 3 physique, un appui sur **+** a bien produit le bip et la vibration avec la version `6f03c8d`.
 
-Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur les six profils du simulateur. Les quatre tests Monkey C passent sur chaque profil. Ils couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Le testeur a confirmé le bon fonctionnement du prototype **Compteur** sur sa Venu 3. Le [dernier contrôle de la version candidate](store/PUBLICATION.md) reste à réaliser sur montre.
+Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur les six profils du simulateur. Les quatre tests Monkey C passent sur chaque profil. Ils couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Le testeur a validé **P’tit Prout** sur sa Venu 3. Le binaire testé correspond exactement à celui du [paquet de soumission](store/PUBLICATION.md) pour ce modèle.
 
 ## Lancer le prototype sous Windows
 

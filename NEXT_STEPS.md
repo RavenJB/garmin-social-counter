@@ -34,7 +34,7 @@ Java 25 et SDK Connect IQ 9.3.1. Le paquet signé couvre six profils. Les quatre
 - [ ] Tester sur montre le passage à minuit pendant l’utilisation ou après fermeture. Vérifier les changements d’heure et de fuseau avec deux dates mémorisées.
 - [ ] Mesurer l’espace occupé et tester une mise à jour sans perte de total.
 - [x] Installer le prototype **Compteur** sur Venu 3 et recueillir le retour global du testeur. Le fonctionnement est confirmé.
-- [ ] Rejouer le [parcours rapide sur la version candidate](store/PUBLICATION.md) et noter les résultats par scénario.
+- [x] Confirmer le [parcours rapide sur la version candidate](store/PUBLICATION.md) sur Venu 3. Le testeur a confirmé le fonctionnement de **P’tit Prout**.
 
 **Jalon v0.1.0** — En mode avion, faire **+**, **+**, **Annuler**, fermer et rouvrir. Retrouver **1**, puis **0** au nouveau jour local. Noter séparément les résultats sur simulateur et sur montre.
 
@@ -52,7 +52,7 @@ Java 25 et SDK Connect IQ 9.3.1. Le paquet signé couvre six profils. Les quatre
 
 - [x] Préparer le nom, les textes français, les icônes et les captures dans la [fiche du Store](store/FICHE.md).
 - [ ] Vérifier la disponibilité du nom et les droits sur les visuels dans le portail.
-- [ ] Figer la version candidate, compiler depuis un commit identifié et exporter le paquet signé **.iq** avec **Monkey C: Export Project**. Contrôler les produits et langues, puis refaire le parcours critique avec la version candidate.
+- [x] Exporter le paquet signé `.iq` à partir de `c2f479e` et contrôler les profils, la langue et le binaire Venu 3 testé sur montre.
 - [ ] Après validation du propriétaire, utiliser son compte développeur Garmin. Lui laisser accepter les conditions requises. Téléverser le paquet sur le Connect IQ Store, compléter la fiche, vérifier l’aperçu.
 - [ ] Confirmer la soumission et conserver le numéro ou le lien de suivi. Traiter les retours de Garmin, corriger, retester et soumettre une nouvelle version si nécessaire.
 
