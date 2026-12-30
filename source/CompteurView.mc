@@ -92,8 +92,27 @@ class CompteurView extends WatchUi.View {
             if (Attention has :vibrate) {
                 Attention.vibrate([new Attention.VibeProfile(45, 80)]);
             }
+            playPuff();
         }
         WatchUi.requestUpdate();
+    }
+
+    private function playPuff() as Void {
+        var settings = System.getDeviceSettings();
+        if (!settings.tonesOn || (settings has :doNotDisturb && settings.doNotDisturb)) {
+            return;
+        }
+
+        // Petit « pouêt » descendant, joué uniquement après un ajout enregistré.
+        if (Attention has :playTone && Attention has :ToneProfile) {
+            Attention.playTone({
+                :toneProfile => [
+                    new Attention.ToneProfile(1180, 45),
+                    new Attention.ToneProfile(880, 55),
+                    new Attention.ToneProfile(610, 85)
+                ]
+            });
+        }
     }
 
     function animate() as Void {
