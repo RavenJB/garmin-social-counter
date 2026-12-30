@@ -1,0 +1,18 @@
+# Sorties Connect IQ et fichiers propres à la machine
+/bin/
+/gen/
+/build/
+*.prg
+*.iq
+*.debug.xml
+.vscode/
+*.log
+
+# Clés de signature et paramètres privés
+*.der
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
