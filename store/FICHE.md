@@ -32,6 +32,10 @@ Première version française. Ajoutez une unité en touchant le **+** ou la masc
 
 ## Visuels à téléverser
 
+[Bannière du Store · 1 440 × 720 px](visuels/banniere-1440x720.png)
+
+![P’tit Prout et la mascotte chocolat sur fond brun](visuels/banniere-1440x720.png)
+
 | Icône du Store | Icône sur appareil AMOLED |
 | --- | --- |
 | [PNG 500 × 500](visuels/icone-500.png) | [PNG 128 × 128](visuels/icone-128.png) |
