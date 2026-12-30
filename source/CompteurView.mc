@@ -9,11 +9,14 @@ import Toybox.WatchUi;
 class CompteurView extends WatchUi.View {
     private var _storageKey as String;
     const CENTER_X = 227;
-    const PLUS_Y = 273;
-    const PLUS_RADIUS = 70;
-    const UNDO_Y = 386;
-    const ACCENT = 0x78E4C0;
-    const MUTED = 0xA7B4B7;
+    const PLUS_Y = 266;
+    const UNDO_Y = 390;
+    const BACKGROUND = 0x160D0B;
+    const CREAM = 0xFFF0D5;
+    const CARAMEL = 0xFFBB73;
+    const CENTER_SHADE = 0xB45B2C;
+    const COCOA = 0x854020;
+    const INK = 0x351811;
     const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
     private var _undoLabel as String;
@@ -50,11 +53,13 @@ class CompteurView extends WatchUi.View {
     function tap(x as Number, y as Number) as Boolean {
         var dx = x - CENTER_X;
         var dy = y - PLUS_Y;
-        if (dx * dx + dy * dy <= PLUS_RADIUS * PLUS_RADIUS) {
+        // La base est plus large que le sommet de la mascotte.
+        if (dy >= -82 && dy <= 82 && dx >= -64 && dx <= 64 ||
+            dy >= -44 && dy <= 82 && dx >= -90 && dx <= 90) {
             change(1);
             return true;
         }
-        if (dx >= -100 && dx <= 100 && y >= UNDO_Y - 36 && y <= UNDO_Y + 36) {
+        if (dx >= -100 && dx <= 100 && y >= UNDO_Y - 34 && y <= UNDO_Y + 34) {
             change(-1);
             return true;
         }
@@ -107,42 +112,100 @@ class CompteurView extends WatchUi.View {
     function onUpdate(dc as Graphics.Dc) as Void {
         var day = localDateKey();
         var total = _counter.total(day);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(CREAM, BACKGROUND);
         dc.clear();
 
         var label = (day % 100).format("%02d") + "/" + ((day / 100) % 100).format("%02d");
-        dc.setColor(MUTED, Graphics.COLOR_BLACK);
+        dc.setColor(CARAMEL, BACKGROUND);
         if (_saveFailed) {
-            dc.setColor(0xFFA890, Graphics.COLOR_BLACK);
+            dc.setColor(0xFF9480, BACKGROUND);
             label = WatchUi.loadResource(Rez.Strings.SaveError) as String;
         }
-        dc.drawText(CENTER_X, 51, Graphics.FONT_XTINY, label, CENTER);
+        dc.drawText(CENTER_X, 45, Graphics.FONT_XTINY, label, CENTER);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(CREAM, BACKGROUND);
         var font = Graphics.FONT_NUMBER_MEDIUM;
         if (total >= 10000) {
             font = Graphics.FONT_NUMBER_MILD;
         }
-        dc.drawText(CENTER_X, 134, font, total.toString(), CENTER);
+        dc.drawText(CENTER_X, 119, font, total.toString(), CENTER);
 
-        dc.setColor(ACCENT, Graphics.COLOR_BLACK);
-        dc.fillCircle(CENTER_X, PLUS_Y, PLUS_RADIUS);
-        dc.setColor(0x10201D, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(CENTER_X - 32, PLUS_Y - 5, 64, 10, 5);
-        dc.fillRoundedRectangle(CENTER_X - 5, PLUS_Y - 32, 10, 64, 5);
-
+        drawButton(dc);
         if (_frame > 0) {
-            // Un petit nuage s’échappe sur la droite du bouton.
-            var x = CENTER_X + PLUS_RADIUS + 12 + _frame * 9;
-            var y = PLUS_Y - _frame * 7;
-            dc.setColor(ACCENT, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x - 15, y + 10, 5);
-            dc.fillCircle(x, y, 10);
-            dc.fillCircle(x + 13, y - 5, 14);
-            dc.fillCircle(x + 26, y, 9);
+            drawPuff(dc);
         }
 
-        dc.setColor(total > 0 ? MUTED : 0x596568, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(total > 0 ? 0x5C301F : 0x321D16, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(CENTER_X - 101, UNDO_Y - 28, 202, 56, 28);
+        dc.setColor(total > 0 ? CREAM : 0xB28F7C, Graphics.COLOR_TRANSPARENT);
         dc.drawText(CENTER_X, UNDO_Y, Graphics.FONT_TINY, _undoLabel, CENTER);
+    }
+
+    private function drawButton(dc as Graphics.Dc) as Void {
+        var x = CENTER_X;
+        var y = PLUS_Y;
+        if (_frame > 0) {
+            // Le dessin rebondit, la zone de saisie reste fixe.
+            y += [0, 5, 2, -8, -6, -3, 1, 0][_frame];
+        }
+
+        // Trois étages de chocolat et une petite mèche recourbée.
+        dc.setColor(CARAMEL, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 6, y - 51, 35);
+        dc.fillCircle(x + 19, y - 48, 26);
+        dc.fillRoundedRectangle(x - 71, y - 55, 142, 83, 41);
+        dc.fillRoundedRectangle(x - 95, y + 3, 190, 78, 39);
+        dc.setColor(BACKGROUND, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + 26, y - 90, 25);
+
+        dc.setColor(0xD57C3D, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 6, y - 50, 30);
+        dc.fillCircle(x + 18, y - 46, 22);
+        dc.setColor(BACKGROUND, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + 26, y - 90, 30);
+        dc.setColor(COCOA, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x - 90, y + 8, 180, 68, 34);
+        dc.setColor(CENTER_SHADE, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x - 66, y - 50, 132, 74, 37);
+        dc.fillRoundedRectangle(x - 90, y + 8, 180, 58, 29);
+
+        // Yeux brillants, clin d’œil et pommettes.
+        dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 30, y - 22, 12);
+        if (_frame > 0 && _frame < 6) {
+            dc.fillRoundedRectangle(x + 18, y - 25, 25, 7, 3);
+        } else {
+            dc.fillCircle(x + 30, y - 22, 12);
+            dc.setColor(CREAM, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x + 34, y - 26, 4);
+        }
+        dc.setColor(CREAM, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 26, y - 26, 4);
+        dc.setColor(0xFF9974, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x - 53, y - 9, 17, 8, 4);
+        dc.fillRoundedRectangle(x + 36, y - 9, 17, 8, 4);
+        dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y - 15, 15);
+        dc.setColor(CENTER_SHADE, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x - 16, y - 31, 32, 16);
+        dc.setColor(0xFF9579, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x - 8, y - 9, 16, 8, 4);
+
+        dc.setColor(CREAM, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x - 25, y + 29, 50, 10, 5);
+        dc.fillRoundedRectangle(x - 5, y + 9, 10, 50, 5);
+    }
+
+    private function drawPuff(dc as Graphics.Dc) as Void {
+        var x = CENTER_X + 95 + _frame * 10;
+        var y = PLUS_Y + 22 - _frame * 10;
+        dc.setColor(_frame < 6 ? CARAMEL : COCOA, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x - 11, y + 8, 5);
+        dc.fillCircle(x + 3, y, 10);
+        dc.fillCircle(x + 16, y - 5, 14);
+        dc.fillCircle(x + 28, y, 9);
+        dc.setColor(CREAM, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x + 23, y - 31, 15, 3, 1);
+        dc.fillRoundedRectangle(x + 29, y - 37, 3, 15, 1);
     }
 }

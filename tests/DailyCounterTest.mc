@@ -39,9 +39,9 @@ function tapAndReopen(logger as Test.Logger) as Boolean {
     Storage.deleteValue(key);
     var screen = new CompteurView(key);
     Test.assertEqual(false, screen.tap(227, 134));
-    Test.assertEqual(false, screen.tap(298, 273));
+    Test.assertEqual(false, screen.tap(325, 273));
     Test.assertEqual(0, screen.currentTotal());
-    Test.assertEqual(true, screen.tap(227, 273));
+    Test.assertEqual(true, screen.tap(310, 308));
     Test.assertEqual(true, screen.tap(227, 273));
     Test.assertEqual(2, screen.currentTotal());
     Test.assertEqual(true, screen.tap(227, 386));
