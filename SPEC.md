@@ -1,8 +1,8 @@
-# Spécification de Compteur
+# Spécification de P’tit Prout
 
 ## Version 1.0 — Compteur individuel
 
-**Compteur** est une application de montre Connect IQ en Monkey C destinée à la Garmin Venu 3. L’écran est en français, avec un fond expresso, des chiffres crème et une mascotte marron. Tout le parcours fonctionne sur la montre hors ligne. Le manifeste ne demande aucune permission réseau. Le compteur ne collecte ni position, ni contact, ni donnée de santé Garmin.
+**P’tit Prout** est une application gratuite en Monkey C. Les six profils ciblés sont les Venu 3, 3S, 4 (41 et 45 mm) et vívoactive 5 et 6. La Venu 3 sert de référence pour les essais sur montre. L’écran est en français, avec un fond expresso, des chiffres crème et une mascotte marron. Tout le parcours fonctionne sur la montre hors ligne. Le manifeste ne demande aucune permission réseau. Le compteur ne collecte ni position, ni contact, ni donnée de santé Garmin.
 
 ### Écran et gestes
 

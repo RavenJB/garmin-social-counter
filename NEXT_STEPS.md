@@ -1,27 +1,28 @@
 # De la première saisie à la publication sur Connect IQ
 
-**Version 1.0** — Compteur individuel hors ligne pour Venu 3. Les étapes 1 à 3 mènent directement aux essais de l’étape 4, puis à la livraison et au suivi. Les fonctions sociales seront développées après cette première publication.
+**Version 1.0** — **P’tit Prout**, compteur individuel gratuit et hors ligne par Raven. Voir la [fiche française](store/FICHE.md) et les [profils de montres ciblés](store/PUBLICATION.md). Les étapes 1 à 3 mènent directement aux essais de l’étape 4, puis à la livraison et au suivi. Les fonctions sociales seront développées après cette première publication.
 
 ## 0. Choix validés
 
-- [x] Cible Garmin Venu 3, disponible pour les essais physiques. Nom provisoire **Compteur**, palette chocolat et textes français.
+- [x] Cible Garmin Venu 3, disponible pour les essais physiques. Nom retenu **P’tit Prout**, palette chocolat et textes français.
 - [x] Grand **+** tactile, **Annuler** séparé, vibration et animation humoristique à l’ajout.
 - [x] Usage hors ligne sans compte. Stockage local uniquement pour la première version. Supabase exclu. Hébergement du partage à décider ultérieurement.
 
 ## 1. Obtenir une application qui démarre
 
-Java 25 et SDK Connect IQ 9.3.1. Le prototype compile pour `venu3`. Les quatre tests passent sur le simulateur et le libellé **Annuler** a été contrôlé à l’écran. Le bip intégré et la vibration à l’ajout ont été confirmés sur une Venu 3 physique avec la version `6f03c8d`.
+Java 25 et SDK Connect IQ 9.3.1. Le paquet signé couvre six profils. Les quatre tests passent pour chaque profil, soit 24 essais réussis. Le libellé **Annuler** a été contrôlé sur les deux formats d’écran. Le bip intégré et la vibration à l’ajout ont été confirmés sur une Venu 3 physique avec la version `6f03c8d`.
 
 - [ ] Vérifier Java, VS Code, l’extension Monkey C, le SDK Manager, le SDK actif et le profil `venu3`. Relever les versions qui fonctionnent.
-- [ ] Exclure du suivi Git les clés, chemins personnels, sorties de compilation, données locales et fichiers de secrets. Générer la clé développeur hors du dépôt et organiser sa sauvegarde privée.
-- [x] Créer la Watch App, fixer son identifiant, déclarer la Venu 3 dans le manifeste, créer les ressources et les textes traduisibles. Limiter les permissions au besoin de l’étape.
+- [x] Conserver la clé de signature hors du dépôt et exclure les fichiers privés du suivi Git.
+- [ ] Sauvegarder la clé privée sur un second support chiffré avant la première soumission.
+- [x] Créer la Watch App, fixer son identifiant, déclarer les profils dans le manifeste, créer les ressources et les textes traduisibles. Limiter les permissions au besoin de l’étape.
 - [ ] Documenter les commandes Windows de compilation, de lancement et de test. Vérifier le lancement dans le simulateur et le retour à l’écran de la montre.
 
 **Validation** — Depuis une copie propre, une personne disposant du SDK et de sa clé peut compiler et ouvrir l’application sur le simulateur Venu 3.
 
 ## 2. Compter en un geste
 
-- [x] Dessiner l’écran circulaire de 454 × 454 pixels. Afficher la date locale, le total lisible, une grande cible **+** et une zone **Annuler** séparée.
+- [x] Dessiner l’écran circulaire de 390 × 390 et 454 × 454 pixels. Afficher la date locale, le total lisible, une grande cible **+** et une zone **Annuler** séparée.
 - [x] Séparer les gestes, le calcul et l’affichage. Prévenir le double comptage d’un même geste. Conserver deux pressions volontaires distinctes. Désactiver l’annulation à zéro.
 - [ ] Tester le retour arrière, les bords de l’écran, les grands nombres, le contraste, les accents et le retour visuel ou haptique retenu.
 
@@ -38,7 +39,8 @@ Java 25 et SDK Connect IQ 9.3.1. Le prototype compile pour `venu3`. Les quatre t
 
 ## 4. Préparer la bêta et la confidentialité
 
-- [ ] Rédiger une notice sur le stockage local, l’effacement et le contact d’assistance. Vérifier les règles de contenu et les droits sur les visuels.
+- [x] Préparer la [notice de confidentialité](CONFIDENTIALITE.md) et les liens d’assistance.
+- [ ] Tester le contact privé et l’effacement sur montre après désinstallation. Relire la notice avant diffusion.
 - [ ] Reprendre les [tests d’acceptation](SPEC.md#critères-de-réussite) sur simulateur et montre réelle. Mesurer mémoire, autonomie et temps de réponse. Tester installation propre, mise à niveau, Bluetooth coupé, téléphone indisponible et réinstallation.
 - [ ] Faire tester le compteur sur Venu 3. Choisir l’installation directe ou une bêta Connect IQ après accord. Collecter les anomalies avec version, contexte et étapes de reproduction. Corriger les défauts bloquants et rejouer les tests.
 - [ ] Restreindre le manifeste aux modèles validés et revoir les permissions.
@@ -47,7 +49,8 @@ Java 25 et SDK Connect IQ 9.3.1. Le prototype compile pour `venu3`. Les quatre t
 
 ## 5. Livrer à Garmin
 
-- [ ] Choisir le nom définitif et vérifier les droits sur le nom et les visuels. Préparer l’icône, les captures avec données fictives, les descriptions localisées, les prérequis, le support, la confidentialité et les notes de version. Revoir les règles en vigueur le jour du dépôt.
+- [x] Préparer le nom, les textes français, les icônes et les captures dans la [fiche du Store](store/FICHE.md).
+- [ ] Vérifier la disponibilité du nom et les droits sur les visuels dans le portail.
 - [ ] Figer la version candidate, compiler depuis un commit identifié et exporter le paquet signé **.iq** avec **Monkey C: Export Project**. Contrôler les produits et langues, puis refaire le parcours critique avec la version candidate.
 - [ ] Après validation du propriétaire, utiliser son compte développeur Garmin. Lui laisser accepter les conditions requises. Téléverser le paquet sur le Connect IQ Store, compléter la fiche, vérifier l’aperçu.
 - [ ] Confirmer la soumission et conserver le numéro ou le lien de suivi. Traiter les retours de Garmin, corriger, retester et soumettre une nouvelle version si nécessaire.
