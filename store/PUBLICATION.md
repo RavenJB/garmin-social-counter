@@ -1,6 +1,6 @@
 # Préparer la première soumission de P’tit Prout
 
-La [fiche française](FICHE.md) contient les textes et les quatre visuels. La [notice de confidentialité](../CONFIDENTIALITE.md) décrit le stockage du compteur. La version candidate a été testée sur Venu 3. Raven conserve la main sur le compte développeur et l’envoi à Garmin.
+La [fiche française](FICHE.md) contient les textes et les cinq visuels. La [notice de confidentialité](../CONFIDENTIALITE.md) décrit le stockage du compteur. La version candidate a été testée sur Venu 3. Raven conserve la main sur le compte développeur et l’envoi à Garmin.
 
 ## Paramètres du portail
 
@@ -14,7 +14,7 @@ La [fiche française](FICHE.md) contient les textes et les quatre visuels. La [n
 | Langue | Français |
 | Permissions demandées | Aucune |
 | Assistance publique | https://github.com/RavenJB/garmin-social-counter/issues |
-| Confidentialité | [Notice française](https://github.com/RavenJB/garmin-social-counter/blob/release/fiche-connect-iq/CONFIDENTIALITE.md). Vérifier l’adresse publique avant de la saisir et privilégier le lien vers `main` après fusion. |
+| Confidentialité | [Notice française](https://github.com/RavenJB/garmin-social-counter/blob/main/CONFIDENTIALITE.md). Vérifier le lien en navigation privée avant la soumission. |
 | Contact privé | Configurer une adresse de réception dans le profil Garmin et tester **Contacter le développeur** depuis la fiche. |
 
 Le compte et la clé sont deux choses distinctes. Le propriétaire du projet doit se connecter à Garmin, finaliser son profil développeur et accepter les conditions du portail. Vérifier la disponibilité du nom et du pseudonyme. Garder les coordonnées de réception dans le portail.
