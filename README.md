@@ -10,9 +10,9 @@ Application Connect IQ en français pour compter manuellement ses flatulences su
 
 ## Essais du prototype
 
-La Venu 3 peut ignorer les [sons personnalisés malgré la compatibilité annoncée](https://forums.garmin.com/developer/connect-iq/i/bug-reports/attention-playtone-not-fully-suported-on-venu-3). Le bouton **+** utilise donc la tonalité Garmin `TONE_LOUD_BEEP`. Pour l’essai sur montre, commencer à faible volume avec les tonalités système activées. Vérifier qu’un ajout produit un bip puis que **Annuler** reste silencieux. Répéter en mode **Ne pas déranger** pour vérifier que l’ajout reste possible en silence.
+La Venu 3 peut ignorer les [sons personnalisés malgré la compatibilité annoncée](https://forums.garmin.com/developer/connect-iq/i/bug-reports/attention-playtone-not-fully-suported-on-venu-3). Le bouton **+** utilise donc la tonalité Garmin `TONE_LOUD_BEEP`. Sur une Venu 3 physique, un appui sur **+** a bien produit le bip et la vibration avec la version `6f03c8d`.
 
-Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur le simulateur Venu 3. Les quatre tests Monkey C couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Sur la montre physique, vérifier le son du **+** en mode normal et silencieux, le ressenti de la vibration, la fluidité du nuage et la persistance après redémarrage.
+Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur le simulateur Venu 3. Les quatre tests Monkey C couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Sur la montre physique, il reste à vérifier le silence d’**Annuler**, le mode **Ne pas déranger**, la fluidité du nuage et la persistance après redémarrage.
 
 ## Lancer le prototype sous Windows
 

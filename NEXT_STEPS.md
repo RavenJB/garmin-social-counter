@@ -10,7 +10,7 @@
 
 ## 1. Obtenir une application qui démarre
 
-Java 25 et SDK Connect IQ 9.3.1. Le prototype compile pour `venu3`. Les quatre tests passent sur le simulateur et le libellé **Annuler** a été contrôlé à l’écran. La vibration reste à vérifier sur la montre physique.
+Java 25 et SDK Connect IQ 9.3.1. Le prototype compile pour `venu3`. Les quatre tests passent sur le simulateur et le libellé **Annuler** a été contrôlé à l’écran. Le bip intégré et la vibration à l’ajout ont été confirmés sur une Venu 3 physique avec la version `6f03c8d`.
 
 - [ ] Vérifier Java, VS Code, l’extension Monkey C, le SDK Manager, le SDK actif et le profil `venu3`. Relever les versions qui fonctionnent.
 - [ ] Exclure du suivi Git les clés, chemins personnels, sorties de compilation, données locales et fichiers de secrets. Générer la clé développeur hors du dépôt et organiser sa sauvegarde privée.
