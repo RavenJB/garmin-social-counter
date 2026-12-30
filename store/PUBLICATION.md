@@ -32,9 +32,15 @@ Le compte et la clé sont deux choses distinctes. Le propriétaire du projet doi
 
 Les six profils du SDK génèrent sept binaires. Avant de valider la fiche, contrôler les noms listés par le portail et la couverture réelle des essais. Le SDK a exécuté quatre tests par profil sur les corrections, la réouverture, les changements de date et de fuseau, les zones tactiles et les ajouts répétés. Sur le cadran de 390 px, vérifier en particulier que l’espace entre **+** et **Annuler** est inactif.
 
-## Essais physiques à terminer
+## Résultat sur Venu 3 et dernier contrôle avant soumission
 
-Noter le modèle, la version du logiciel de la montre, le numéro de version de l’application et les résultats. Le prototype installé sur la Venu 3 porte le nom **Compteur**. Refaire le parcours rapide sur la version signée définitive.
+**Prototype Compteur** — Le testeur confirme que tout fonctionne sur sa Venu 3. Le bip et la vibration ont également été confirmés sur ce modèle. Le retour porte sur l’ensemble de l’essai. Les cas ci-dessous permettent de contrôler séparément la version candidate.
+
+**Version candidate P’tit Prout** — Le fichier USB `bin/store/PtitProut.prg` est identique octet pour octet au binaire Venu 3 de `bin/store/PtitProut.iq`. Le nouveau nom et les zones tactiles font partie de cette version. Noter le total du prototype avant de changer de version, car la clé de signature a changé. Garder le fichier `.iq` pour le portail Garmin.
+
+- [x] Essai physique du prototype sur Venu 3 et confirmation du fonctionnement général.
+- [ ] Sur **P’tit Prout**, vérifier le nom dans la liste des applications. Faire deux ajouts et une annulation, puis rouvrir dans la même journée. Le total doit avoir augmenté d’une unité. Confirmer le bip et la vibration.
+- [ ] Relever le modèle, la version du micrologiciel et les résultats des cas restants sur la version candidate.
 
 - [ ] En partant du total N, sans téléphone, faire **+**, **+**, **Annuler**. Retrouver N + 1 après fermeture puis après redémarrage de la montre dans la même journée.
 - [ ] Vérifier le zéro de la nouvelle date locale après minuit, application ouverte puis rouverte. Tester le premier ajout du jour et son annulation.

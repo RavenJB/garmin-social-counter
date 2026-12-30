@@ -33,7 +33,8 @@ Java 25 et SDK Connect IQ 9.3.1. Le paquet signé couvre six profils. Les quatre
 - [ ] Enregistrer l’état versionné avec Application.Storage avant de confirmer l’ajout. Prévoir la récupération après interruption, les migrations et une erreur visible si l’écriture échoue.
 - [ ] Tester sur montre le passage à minuit pendant l’utilisation ou après fermeture. Vérifier les changements d’heure et de fuseau avec deux dates mémorisées.
 - [ ] Mesurer l’espace occupé et tester une mise à jour sans perte de total.
-- [ ] Installer le binaire de test sur une Venu 3. Vérifier la réouverture, le redémarrage, la saisie rapide et l’usage sans téléphone.
+- [x] Installer le prototype **Compteur** sur Venu 3 et recueillir le retour global du testeur. Le fonctionnement est confirmé.
+- [ ] Rejouer le [parcours rapide sur la version candidate](store/PUBLICATION.md) et noter les résultats par scénario.
 
 **Jalon v0.1.0** — En mode avion, faire **+**, **+**, **Annuler**, fermer et rouvrir. Retrouver **1**, puis **0** au nouveau jour local. Noter séparément les résultats sur simulateur et sur montre.
 
@@ -42,7 +43,7 @@ Java 25 et SDK Connect IQ 9.3.1. Le paquet signé couvre six profils. Les quatre
 - [x] Préparer la [notice de confidentialité](CONFIDENTIALITE.md) et les liens d’assistance.
 - [ ] Tester le contact privé et l’effacement sur montre après désinstallation. Relire la notice avant diffusion.
 - [ ] Reprendre les [tests d’acceptation](SPEC.md#critères-de-réussite) sur simulateur et montre réelle. Mesurer mémoire, autonomie et temps de réponse. Tester installation propre, mise à niveau, Bluetooth coupé, téléphone indisponible et réinstallation.
-- [ ] Faire tester le compteur sur Venu 3. Choisir l’installation directe ou une bêta Connect IQ après accord. Collecter les anomalies avec version, contexte et étapes de reproduction. Corriger les défauts bloquants et rejouer les tests.
+- [ ] Étendre si possible les essais physiques à un cadran de 390 px. Collecter les anomalies avec version, contexte et étapes de reproduction. Corriger les défauts bloquants et rejouer les tests.
 - [ ] Restreindre le manifeste aux modèles validés et revoir les permissions.
 
 **Validation** — Les scénarios critiques passent sur la cible. Les limites connues sont documentées et les actions de confidentialité sont utilisables de bout en bout.
