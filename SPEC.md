@@ -8,7 +8,7 @@
 
 - Afficher la date locale en haut, le total au centre, un grand bouton **+** tactile et une commande **Annuler** séparée en bas. Le visage et le **+** de la mascotte forment une seule cible tactile. Le bouton physique de retour garde sa fonction habituelle.
 - Ajouter exactement une unité par appui sur **+**. Après écriture réussie, faire vibrer brièvement la montre et faire rebondir la mascotte avec un clin d’œil et un petit nuage caramel pendant environ une demi-seconde. L’animation laisse les commandes accessibles. Un nouvel appui la relance.
-- Jouer un « pouêt » descendant de 185 ms à l’ajout réussi si les tonalités sont activées et que le mode **Ne pas déranger** est inactif. **Annuler** reste silencieux.
+- Jouer un bip Garmin prédéfini (`TONE_LOUD_BEEP`) à l’ajout réussi si les tonalités sont activées et que le mode **Ne pas déranger** est inactif. **Annuler** reste silencieux.
 - Retirer une unité par appui sur **Annuler**. Autoriser les corrections successives jusqu’à zéro. À zéro, estomper la commande et ignorer tout appui sur celle-ci.
 - Conserver le total affiché en cas de stockage plein et indiquer l’échec. Réserver la vibration de confirmation aux ajouts enregistrés.
 

@@ -4,11 +4,13 @@ Application Connect IQ en français pour compter manuellement ses flatulences su
 
 ## Sur la montre
 
-- Toucher la mascotte chocolat sur le **+** ou sur son visage pour ajouter une unité. Elle rebondit, fait un clin d’œil et laisse échapper un petit nuage caramel. Une courte vibration et un « pouêt » de 185 ms confirment l’ajout. Le son reste coupé si les tonalités de la montre sont désactivées ou si le mode **Ne pas déranger** est actif.
+- Toucher la mascotte chocolat sur le **+** ou sur son visage pour ajouter une unité. Elle rebondit, fait un clin d’œil et laisse échapper un petit nuage caramel. Une courte vibration et un bip intégré de la montre confirment l’ajout. Le son reste coupé si les tonalités de la montre sont désactivées ou si le mode **Ne pas déranger** est actif.
 - Toucher **Annuler** pour retirer une unité. La commande s’estompe à zéro.
 - Retrouver le total après fermeture. À minuit local, le compteur du nouveau jour démarre à zéro.
 
 ## Essais du prototype
+
+La Venu 3 peut ignorer les [sons personnalisés malgré la compatibilité annoncée](https://forums.garmin.com/developer/connect-iq/i/bug-reports/attention-playtone-not-fully-suported-on-venu-3). Le bouton **+** utilise donc la tonalité Garmin `TONE_LOUD_BEEP`. Pour l’essai sur montre, commencer à faible volume avec les tonalités système activées. Vérifier qu’un ajout produit un bip puis que **Annuler** reste silencieux. Répéter en mode **Ne pas déranger** pour vérifier que l’ajout reste possible en silence.
 
 Compilation vérifiée avec Java 25 et le SDK Connect IQ 9.3.1 sur le simulateur Venu 3. Les quatre tests Monkey C couvrent les corrections et la réouverture, le changement de date, les zones tactiles et les ajouts répétés. Sur la montre physique, vérifier le son du **+** en mode normal et silencieux, le ressenti de la vibration, la fluidité du nuage et la persistance après redémarrage.
 

@@ -92,26 +92,20 @@ class CompteurView extends WatchUi.View {
             if (Attention has :vibrate) {
                 Attention.vibrate([new Attention.VibeProfile(45, 80)]);
             }
-            playPuff();
+            playAddTone();
         }
         WatchUi.requestUpdate();
     }
 
-    private function playPuff() as Void {
+    private function playAddTone() as Void {
         var settings = System.getDeviceSettings();
         if (!settings.tonesOn || (settings has :doNotDisturb && settings.doNotDisturb)) {
             return;
         }
 
-        // Petit « pouêt » descendant, joué uniquement après un ajout enregistré.
-        if (Attention has :playTone && Attention has :ToneProfile) {
-            Attention.playTone({
-                :toneProfile => [
-                    new Attention.ToneProfile(1180, 45),
-                    new Attention.ToneProfile(880, 55),
-                    new Attention.ToneProfile(610, 85)
-                ]
-            });
+        // La Venu 3 peut annoncer ToneProfile tout en ignorant les sons personnalisés.
+        if (Attention has :playTone) {
+            Attention.playTone(Attention.TONE_LOUD_BEEP);
         }
     }
 
